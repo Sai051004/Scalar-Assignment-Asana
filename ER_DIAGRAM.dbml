@@ -1,0 +1,134 @@
+// Asana Simulation Database - Entity Relationship Diagram
+// This file can be opened in dbdiagram.io to generate a visual ER diagram
+// Visit https://dbdiagram.io and paste this content
+
+Table organizations {
+  organization_id text [primary key]
+  name text
+  domain text
+  created_at timestamp
+  updated_at timestamp
+}
+
+Table users {
+  user_id text [primary key]
+  organization_id text [ref: > organizations.organization_id]
+  email text [unique]
+  name text
+  role text
+  created_at timestamp
+  updated_at timestamp
+}
+
+Table teams {
+  team_id text [primary key]
+  organization_id text [ref: > organizations.organization_id]
+  name text
+  description text
+  created_at timestamp
+  updated_at timestamp
+}
+
+Table team_memberships {
+  membership_id text [primary key]
+  team_id text [ref: > teams.team_id]
+  user_id text [ref: > users.user_id]
+  role text
+  created_at timestamp
+  
+  indexes {
+    (team_id, user_id) [unique]
+  }
+}
+
+Table projects {
+  project_id text [primary key]
+  team_id text [ref: > teams.team_id]
+  name text
+  description text
+  project_type text
+  status text
+  created_at timestamp
+  updated_at timestamp
+}
+
+Table sections {
+  section_id text [primary key]
+  project_id text [ref: > projects.project_id]
+  name text
+  position integer
+  created_at timestamp
+}
+
+Table tasks {
+  task_id text [primary key]
+  project_id text [ref: > projects.project_id]
+  section_id text [ref: > sections.section_id, null]
+  parent_task_id text [ref: > tasks.task_id, null]
+  name text
+  description text [null]
+  assignee_id text [ref: > users.user_id, null]
+  due_date date [null]
+  created_at timestamp
+  updated_at timestamp
+  completed boolean
+  completed_at timestamp [null]
+}
+
+Table comments {
+  comment_id text [primary key]
+  task_id text [ref: > tasks.task_id]
+  user_id text [ref: > users.user_id]
+  text text
+  created_at timestamp
+}
+
+Table tags {
+  tag_id text [primary key]
+  organization_id text [ref: > organizations.organization_id]
+  name text
+  color text
+  created_at timestamp
+}
+
+Table task_tags {
+  task_tag_id text [primary key]
+  task_id text [ref: > tasks.task_id]
+  tag_id text [ref: > tags.tag_id]
+  created_at timestamp
+  
+  indexes {
+    (task_id, tag_id) [unique]
+  }
+}
+
+Table custom_field_definitions {
+  field_id text [primary key]
+  project_id text [ref: > projects.project_id]
+  name text
+  field_type text
+  enum_options text [null]
+  created_at timestamp
+}
+
+Table custom_field_values {
+  value_id text [primary key]
+  task_id text [ref: > tasks.task_id]
+  field_id text [ref: > custom_field_definitions.field_id]
+  value_text text [null]
+  value_number real [null]
+  value_date date [null]
+  value_user_id text [ref: > users.user_id, null]
+  created_at timestamp
+  updated_at timestamp
+}
+
+Table attachments {
+  attachment_id text [primary key]
+  task_id text [ref: > tasks.task_id]
+  name text
+  file_type text [null]
+  file_size integer [null]
+  created_at timestamp
+}
+

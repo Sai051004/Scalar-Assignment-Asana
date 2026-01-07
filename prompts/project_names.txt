@@ -1,0 +1,11 @@
+Generate a realistic project name for a {project_type} project in a B2B SaaS company.
+
+Project type: {project_type}
+
+Examples:
+- Product Development: "Q1 Product Roadmap", "Sprint Planning", "Feature: User Authentication"
+- Marketing: "Q1 Marketing Campaign", "Product Launch: Mobile App", "Social Media Strategy"
+- Operations: "Quarterly Planning", "Budget Review", "Process Improvement"
+
+Generate a single, realistic project name:
+

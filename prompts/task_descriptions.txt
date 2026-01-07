@@ -1,0 +1,15 @@
+Generate a realistic task description for a task in a B2B SaaS company's project management system.
+
+Task name: {task_name}
+Project type: {project_type}
+Project: {project_name}
+
+The description should be:
+- Professional and clear
+- Include relevant context
+- Vary in length: sometimes brief (1-2 sentences), sometimes detailed (with bullet points)
+- Use realistic formatting (bullet points, numbered lists when appropriate)
+- Reference specific components, features, or deliverables when relevant
+
+Generate a task description that would realistically appear in Asana:
+

@@ -1,0 +1,14 @@
+Generate a realistic task name for a {project_type} project in a B2B SaaS company.
+
+Project context: {project_name}
+Project type: {project_type}
+
+Task name patterns:
+- Product Development: "[Component] - [Action] - [Detail]" (e.g., "User Authentication - Implement OAuth2 - Add refresh token support")
+- Marketing: "[Campaign] - [Deliverable]" (e.g., "Q1 Launch Campaign - Create landing page")
+- Operations: "[Action] for [Entity]" (e.g., "Review budget for Q2 planning")
+
+Generate a single, realistic task name following the appropriate pattern. Be specific and professional.
+
+Task name:
+
